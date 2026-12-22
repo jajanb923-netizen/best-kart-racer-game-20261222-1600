@@ -1,0 +1,31 @@
+/* Ketapel Karts page shell: full-viewport canvas, menu / pause / results overlays. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #073b4c; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+#stage { position: relative; width: 100vw; height: 100vh; }
+#game-canvas { display: block; width: 100%; height: 100%; }
+#menu-overlay, #pause-overlay, #results-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center;
+  background: radial-gradient(ellipse at 50% 38%, rgba(7,59,76,.18), rgba(4,32,44,.72) 78%);
+  color: #fff8e7; padding: 24px;
+}
+#menu-overlay[hidden], #pause-overlay[hidden], #results-overlay[hidden] { display: none; }
+#game-title {
+  font-size: clamp(44px, 8vw, 96px); font-weight: 900; letter-spacing: 2px; line-height: .95;
+  color: #ffd166; text-shadow: 0 4px 0 #c1440e, 0 8px 0 rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.55);
+  transform: rotate(-2deg);
+}
+#game-tagline { font-size: clamp(18px, 2.6vw, 30px); font-weight: 800; color: #8ef1e2; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+#game-hook { max-width: 760px; font-size: clamp(14px, 1.7vw, 19px); line-height: 1.45; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+#controls-line { font-size: 14px; font-weight: 700; color: #ffe9b8; text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+button {
+  font: inherit; font-weight: 900; letter-spacing: 1px; cursor: pointer;
+  color: #432818; background: linear-gradient(#ffe29a, #ffb703);
+  border: 4px solid #fff3d6; border-radius: 999px; padding: 14px 34px; font-size: 20px;
+  box-shadow: 0 6px 0 #c1440e, 0 14px 30px rgba(0,0,0,.45);
+}
+button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #c1440e; }
+#pause-overlay h2, #results-overlay h2 { font-size: 56px; font-weight: 900; color: #ffd166; text-shadow: 0 4px 0 #c1440e, 0 10px 26px rgba(0,0,0,.6); }
+#results-list { list-style: none; font-size: 21px; font-weight: 800; line-height: 1.55; text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+#results-list .you { color: #8ef1e2; font-size: 24px; }

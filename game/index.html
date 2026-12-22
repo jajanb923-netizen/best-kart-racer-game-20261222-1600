@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketapel Karts — Tail Them, Sling Past Them!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="menu-overlay">
+    <h1 id="game-title">KETAPEL KARTS</h1>
+    <p id="game-tagline">Tail them. Charge the ketapel. Sling past the pack!</p>
+    <p id="game-hook">Sit in a rival's slipstream to wind the KETAPEL SLING meter — full meter fires you past them. Drift corners to bank boost, grab item crates for comeback tools, and hunt the bamboo shortcut.</p>
+    <button id="start-button" type="button">START RACE — 3 LAPS · 8 KARTS</button>
+    <p id="controls-line">Drive: WASD / Arrow keys &nbsp;·&nbsp; Drift: SHIFT &nbsp;·&nbsp; Use item: SPACE &nbsp;·&nbsp; Pause: P / ESC &nbsp;·&nbsp; Restart: R &nbsp;·&nbsp; Mouse: click buttons, hold to steer toward pointer</p>
+  </div>
+  <div id="pause-overlay" hidden>
+    <h2>PAUSED</h2>
+    <button id="resume-button" type="button">RESUME</button>
+    <button id="restart-button" type="button">RESTART RACE</button>
+  </div>
+  <div id="results-overlay" hidden>
+    <h2 id="results-title">FINISH!</h2>
+    <ol id="results-list"></ol>
+    <button id="again-button" type="button">RACE AGAIN</button>
+  </div>
+</main>
+<script type="module" src="src/main-game-loop.js"></script>
+</body>
+</html>
